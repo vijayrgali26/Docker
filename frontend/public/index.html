@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Form</title>
+  </head>
+
+  <body>
+    <h2>Student Form</h2>
+
+    <form id="studentForm">
+      <label>Name</label><br />
+      <input type="text" id="name" /><br /><br />
+
+      <label>USN</label><br />
+      <input type="text" id="usn" /><br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+      document
+        .getElementById("studentForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const name = document.getElementById("name").value;
+
+          const usn = document.getElementById("usn").value;
+
+          const response = await fetch("http://127.0.0.1:5001/api", {
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json",
+            },
+
+            body: JSON.stringify({ name, usn }),
+          });
+
+          const data = await response.json();
+
+          document.getElementById("result").innerHTML = data.message;
+        });
+    </script>
+  </body>
+</html>
